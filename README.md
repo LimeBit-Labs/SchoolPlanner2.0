@@ -424,6 +424,7 @@ Admins only. Tap **👪 Members** or send `/members`.
 **Invite someone**
 
 1. Tap **➕ Invite** (or send `/invite`) and choose **admin**, **caregiver** or **viewer**.
+   The person you invite reads what is stored and taps **✅ I agree** before you are asked to confirm them.
 2. Send the link to that person. It works once, for 48 hours.
 3. When they open it, tap **Confirm**.
 
@@ -473,6 +474,10 @@ encrypted. Whoever runs the server can technically read what is stored.
 - The note of an email's sender, subject and date is deleted after 90 days.
 - To find dates, the text of school emails and documents is sent to **Groq**.
 - Your events are in Google Calendar.
+
+**No guarantee.** The planner does its best, but it can miss an email or get it wrong, and a notification, including an
+urgent one, can be late or not arrive. Whoever runs your planner, and LimeBit Labs, accept no responsibility for that,
+or for any missed email. Keep your school's own alerts switched on and check important emails yourself.
 
 `/privacy` shows what you agreed to.
 
