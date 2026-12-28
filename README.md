@@ -204,7 +204,7 @@ Groq's own pages: [getting started](https://console.groq.com/docs/quickstart),
 <img src="images/home.png" width="300" alt="The home screen"> <img src="images/today.png" width="300" alt="The message for today">
 
 Three buttons are always under the typing box: **📅 Today**, **🗓 Week** and **🏠 Menu**. `/menu` opens the home screen
-too.
+too. **❓ Help** has a **📖 Manual** button that opens this page.
 
 | On the home screen | Shows |
 |---|---|
