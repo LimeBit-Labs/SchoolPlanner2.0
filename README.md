@@ -1,4 +1,4 @@
-# School Planner: user manual
+# School Planner 2.0: user manual
 
 School Planner reads your school emails, puts the dates into a Google Calendar and reminds your family in Telegram.
 
@@ -441,8 +441,18 @@ them from your Telegram group too.
 
 ### Problems and ideas
 
-Still stuck, or have an idea? Ask the person who runs your planner first, or write to
-[LimeBitLabs@gmail.com](mailto:LimeBitLabs@gmail.com). Say what you tapped, what you saw and when.
+Still stuck, or have an idea? Ask the person who runs your planner first, or email us:
+
+- [Report a problem](mailto:LimeBitLabs@gmail.com?subject=SchoolPlanner%3A%20issue&body=What%20I%20tapped%20or%20did%3A%0D%0A%0D%0AWhat%20I%20saw%3A%0D%0A%0D%0AWhat%20I%20expected%3A%0D%0A%0D%0AWhen%20%28day%20and%20time%29%3A%0D%0A%0D%0AMy%20role%20%28admin%2C%20caregiver%20or%20viewer%29%3A%0D%0A%0D%0APhone%20or%20computer%3A%0D%0A%0D%0APlease%20don%27t%20include%20passwords%20or%20keys.%20Cover%20children%27s%20names%2C%20schools%20and%20addresses%20in%20screenshots.)
+- [Suggest an idea](mailto:LimeBitLabs@gmail.com?subject=SchoolPlanner%3A%20idea&body=What%20I%20would%20like%20the%20planner%20to%20do%3A%0D%0A%0D%0AWhen%20it%20would%20help%3A%0D%0A%0D%0AWhat%20I%20do%20today%20instead%3A%0D%0A%0D%0APlease%20don%27t%20include%20passwords%2C%20keys%2C%20or%20children%27s%20names.)
+
+Each link opens an email with the subject and a short form to fill in. Attach a screenshot if you can.
+
+If a link opens nothing, write to `LimeBitLabs@gmail.com`, start the subject with `SchoolPlanner: issue` or
+`SchoolPlanner: idea`, and include:
+
+- **for a problem:** what you tapped, what you saw, what you expected, when, your role, phone or computer
+- **for an idea:** what you'd like, when it would help, what you do today instead
 
 **Never send a password or key.** Cover children's names, schools and addresses in screenshots.
 
