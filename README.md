@@ -1,0 +1,487 @@
+# School Planner: user manual
+
+School Planner reads your school emails, puts the dates into a Google Calendar and reminds your family in Telegram.
+
+**Contents**
+
+1. [What it does](#1-what-it-does)
+2. [Before you start](#2-before-you-start)
+3. [Set up, step by step](#3-set-up-step-by-step)
+   - [Groq key](#groq-key)
+4. [Every day](#4-every-day)
+5. [Reading the calendar](#5-reading-the-calendar)
+6. [To-dos and muting](#6-to-dos-and-muting)
+7. [Add, change, delete](#7-add-change-delete)
+8. [When the planner asks you something](#8-when-the-planner-asks-you-something)
+9. [Settings](#9-settings)
+10. [Family members](#10-family-members)
+11. [Something is wrong](#11-something-is-wrong)
+12. [Privacy and leaving](#12-privacy-and-leaving)
+- [Quick reference](#quick-reference)
+
+---
+
+## 1. What it does
+
+School email goes in. Calendar events and reminders come out. You talk to the planner in a private chat in Telegram.
+
+| Role | Can |
+|---|---|
+| **admin** | everything, including settings, members and waiting emails |
+| **caregiver** | see the schedule, tick off to-dos, mute, add, change and delete events |
+| **viewer** | see the week ahead |
+
+It never changes or deletes your emails. With Google sign-in it can only reach the calendar it made itself. With a
+shared calendar it can only reach the calendar you shared.
+
+## 2. Before you start
+
+Setting up takes about 20 minutes. A computer helps for the Google parts. Have these ready:
+
+- [ ] **Telegram** on your phone.
+- [ ] **A new Gmail used only for school mail.** The planner reads everything in it, so don't use your own.
+- [ ] **2-Step Verification** turned on for that new Gmail, so that you can create an app password.
+- [ ] **A Google account for the calendar.** Your own is fine.
+- [ ] **A free Groq key** (optional, strongly recommended). [How to get one](#groq-key).
+- [ ] For each child: school, grade, class and teacher.
+- [ ] The email addresses the school and clubs write from.
+
+## 3. Set up, step by step
+
+In each step the planner asks a question and you answer with a message or a button. **‹ Back** returns to the step
+before. You can stop at any time and send `/setup` later to carry on.
+
+### Step 1. Ask for a family
+
+1. Open the planner's bot in Telegram and send `/start`.
+2. Tap **Set up a new family**, then type a name or use the one offered.
+3. Wait. The person who runs the planner approves it, and the bot tells you.
+4. Read what is stored about you, then tap **✅ I agree**.
+5. Send `/setup`.
+
+### Step 2. Time zone
+
+Tap your city, or send the name of your time zone, such as `Europe/Paris`.
+
+### Step 3. Schools and activities
+
+Send one message for each school or club, like this:
+
+```text
+Oak School | @oakschool.example, coach@example.com
+```
+
+- `@oakschool.example` means anyone with an address at that domain. Use it only for a domain that belongs to the school.
+  For gmail.com and similar, send the full address.
+- A club that sends no email: send its name alone.
+- Sending the same name again replaces its addresses.
+
+Tap **Done** when all are in.
+
+### Step 4. Children
+
+<img src="images/setup-children.png" width="300" alt="The bot asks for a child, with an example">
+
+Send one message for each child. The first line is the first name. The other lines are optional:
+
+```text
+Robin
+grade: 3
+class: 3B
+teachers: Ms. Lee
+groups: choir, soccer
+ignore: pizza lunch
+include: grade 4 choir
+```
+
+- **grade, class, teachers, groups** pick your child's date when an email lists several.
+- **ignore** is for things to leave out. **include** is for things to always add.
+- With more than one school, the planner asks which one. A child at two schools has a profile for each: send the
+  name again and pick the other school.
+- To change a child, send the same name with only the lines to change.
+
+Tap **Done**.
+
+### Step 5. Parents' addresses
+
+Send the addresses the parents forward school mail from, separated by spaces. Mail from them counts for all your
+schools. Tap **Skip** if you won't forward by hand.
+
+### Step 6. The school mailbox
+
+1. Send the address of the new Gmail.
+2. In that Gmail's Google Account, open **Security**, turn on **2-Step Verification**, then open
+   **App passwords** and create one.
+3. Send the 16 letters to the bot. It deletes your message at once.
+
+Google's help: [2-Step Verification](https://support.google.com/accounts/answer/185839), [app passwords](https://support.google.com/accounts/answer/185833).
+
+The planner checks that it can open the mailbox. Then it shows the **forwarding guide**, which is step 9 below. You
+can do it now or later from **⚙️ Settings → 📬 Email → Forwarding guide**.
+
+### Step 7. Calendar
+
+**The easy way: Google sign-in (beta).** If you see **🔗 Connect Google Calendar (beta)**:
+
+1. Tap it, read what it means, tap **✅ I agree**, then **Open Google**.
+2. Allow the calendar permission.
+3. On the page you land on, tap **Back to Telegram** and press **Send**. The link works for 10 minutes.
+4. The planner makes a calendar called **School Planner** in your account. Share it with your family in Google
+   Calendar.
+
+**Or share a calendar of yours.** On a computer, in Google Calendar, open the calendar's settings:
+
+1. Under **Share with specific people**, add the address the bot shows you, with **Make changes to events**.
+2. Put the code the bot shows you into the calendar's name or description, and save.
+3. Under **Integrate calendar**, copy the **Calendar ID** and send it to the bot.
+
+Google's help: [share your calendar](https://support.google.com/calendar/answer/37082).
+
+### Step 8. Your Groq key
+
+Send your key, or tap **Skip: use the shared key**. [Why it is worth having, and how to get one](#groq-key).
+
+### Step 9. Forwarding school mail
+
+You can have the school write to the new Gmail directly. If school mail comes to your own address, forward it. The
+bot's forwarding guide has your addresses ready to copy. It is done in your own Gmail, on a computer.
+
+**Forward only school mail.** Never choose "Forward a copy of incoming mail": your personal mail would go to the
+planner.
+
+1. ⚙️ **Settings → See all settings → Forwarding and POP/IMAP → Add a forwarding address**: add the school Gmail.
+2. Gmail emails a code to that mailbox. In the bot, tap **Get Gmail's confirmation code**, paste the code into the
+   same Gmail page and press **Verify**.
+3. Leave **Disable forwarding** selected. The filter does the forwarding.
+4. In Gmail's search box, open **Show search options**. Put the school senders into **From**, separated by `OR`.
+5. Press **Create filter**, tick **Forward it to**, choose the school Gmail, and press **Create filter**.
+
+The filter only catches new emails. Forward older ones by hand. You can also skip the filter and forward each school
+email by hand, from a parent's address you gave in step 5.
+
+Google's help: [forwarding](https://support.google.com/mail/answer/10957), [filters](https://support.google.com/mail/answer/6579).
+
+### Step 10. Did it work?
+
+The bot says **All set**. It checks the mailbox every 15 minutes and, the first time, reads the last 3 days of mail.
+Tap **📅 Today** or **🗓 Week** to see what is on the calendar. An email from a sender you didn't list is not read: it
+waits for you under **📭 Waiting emails**.
+
+## Groq key
+
+<img src="images/setup-groq.png" width="300" alt="The bot asks for your Groq key">
+
+Groq is the AI company whose service reads your school emails. Without a key of your own, your family uses a shared
+key.
+
+**Why get your own**
+
+- Your family has its own limits, so other families can't use them up. The shared key's free limits run out fast,
+  and then your emails wait.
+- Your emails are processed under your own Groq account and settings.
+- **🤖 Suggestions** for waiting emails work only with your own key.
+
+**Get one** (free, about 2 minutes)
+
+1. Open <https://console.groq.com/keys> and sign up or sign in.
+2. Press **Create API Key** and give it a name, such as `school planner`.
+3. Copy the key. It starts with `gsk_`. Groq shows it only once.
+4. Recommended: in Groq's settings, under **Data Controls**, turn on **Zero Data Retention**.
+5. Send the key to the bot: during setup at the Groq step, or later under
+   **⚙️ Settings → 📅 Calendar & AI → Groq key**.
+
+The bot deletes your message and stores the key encrypted. Never send it to anyone else.
+
+Groq's own pages: [getting started](https://console.groq.com/docs/quickstart),
+[what Groq does with your data](https://console.groq.com/docs/your-data),
+[free limits](https://console.groq.com/docs/rate-limits).
+
+**If it is refused:** copy it again with nothing missing, or create a new key. To go back to the shared key, open
+**Groq key** again and tap **Skip**.
+
+## 4. Every day
+
+<img src="images/home.png" width="300" alt="The home screen"> <img src="images/today.png" width="300" alt="The message for today">
+
+Three buttons are always under the typing box: **📅 Today**, **🗓 Week** and **🏠 Menu**. `/menu` opens the home screen
+too.
+
+| On the home screen | Shows |
+|---|---|
+| **📅 Today**, **🌙 Tomorrow** | that day |
+| **🗓 Week** | the next 7 days |
+| **🗓 Month** | the next 30 days |
+| **🗓 Year** | the next 12 months |
+| **🔎 Dates** | any dates: send one, or two like `Jan 5 - Feb 10`. A past date needs its year |
+
+**Messages the planner sends by itself**
+
+| Message | When (you can change it) | Who gets it |
+|---|---|---|
+| Today | 07:00, Monday to Friday | admins, caregivers |
+| Tomorrow | 19:30, Sunday to Thursday | admins, caregivers |
+| The week ahead | Sunday 18:00 | admins, viewers |
+
+A day with nothing on it gets no message. **⚡ School update** comes at once when an email changes something for today
+or tomorrow.
+
+**The family group.** To get the messages in a family chat, add the bot to the group and send `/link_group` there.
+Everyone in the group can read what the bot posts.
+
+## 5. Reading the calendar
+
+<img src="images/week.png" width="300" alt="The next 7 days">
+
+| You see | It means |
+|---|---|
+| **ACTION –** | something to do, a few days before it is due |
+| **DEADLINE –** | the last day to do it |
+| **NO SCHOOL –** | no school that day |
+| **EARLY DISMISSAL** | school ends earlier; the time is in the title |
+| **CHECK –** or ❓ | the planner isn't sure. Check the school's email |
+| **CANCELLED** | the school called it off. You can hide these under Settings → Messages |
+| **DONE –** | a to-do you ticked off |
+| **FYI –** | nothing for your children to do or attend |
+| ⚠️ | early pickup or no school, or two things at the same time |
+| 📝 | a to-do |
+| 🔕 | muted |
+
+**When the school changes a date**, the planner moves the event. If you had changed that event by hand, it asks you
+first. **When you delete an event, it stays deleted**, even if the school writes about it again.
+
+## 6. To-dos and muting
+
+**Mark a to-do done**
+
+1. Tap **✅ To-dos** (or send `/action_done`).
+2. Tap the item. It gets **DONE** in the calendar. **↩ Undo** takes that back.
+
+`/actions` lists the to-dos coming up.
+
+**Mute an event** you don't want to hear about
+
+1. Tap **🔕 Mute** (or send `/event_mute`).
+2. Tap the event.
+
+A muted event is left out of the daily and weekly messages. It stays in the calendar and still shows, with 🔕, when
+you ask. Early dismissals are still announced. Muting counts for the whole family. To bring one back, tap
+**🔕 Muted** at the bottom of that list, then **🔔 Unmute**.
+
+## 7. Add, change, delete
+
+<img src="images/add-event.png" width="300" alt="Add event: what is it?">
+
+Admins and caregivers, in the private chat.
+
+**Add by hand**
+
+1. Tap **➕ Add event**.
+2. Choose **📅 Event**, **👕 Dress-up day**, **🏖 No school**, **🏃 Early dismissal** or **📝 To-do**.
+3. Answer: who, title, date, time, repeat, place, what to bring.
+4. Check the summary and tap **✅ Save**.
+
+**Weekly events.** At "Does it happen again?" tap **Every week**, pick the days, then the last date. The planner
+offers the day before the next school break.
+
+**Add by forwarding.** Send the bot a message, a picture, a PDF, a Word, PowerPoint or Excel file, or a calendar
+invite (up to 20 MB, up to 10 messages at once).
+
+1. For typed text, tap **📥 Read this for events**.
+2. The bot shows what it understood. Nothing is written yet.
+3. Tap **✅ Add all**, or **Choose** to tick some and then **✅ Add ticked**.
+
+**Change an event:** tap **✏️ Edit event**, pick it, change the fields, tap **✅ Save**.
+
+**Delete an event:** tap **🗑 Delete event**, pick it, tap **🗑 Yes, delete**. For a weekly event you can delete one date
+or **All from now on**.
+
+## 8. When the planner asks you something
+
+### 📭 Waiting emails
+
+<img src="images/waiting.png" width="300" alt="Waiting emails with suggestions">
+
+An email from a sender you haven't listed is not read until you say so. So is an email whose sender can't be verified,
+marked ⚠️: its address can be faked. You get one reminder in the evening when something new is waiting.
+
+Tap **📭 Waiting emails** (or send `/held`). Admins only.
+
+| Button | Does |
+|---|---|
+| a number | opens the email and shows how it starts |
+| ✅ | reads it, this once |
+| ⭐ | reads it and always reads that sender |
+| ⏭ | skips this email |
+| 🚫 | skips it and everything else from that sender |
+
+**▶ One by one** shows one email at a time with **◀ Prev** and **Next ▶**. **☰ List** goes back.
+
+### 🤖 Suggestions
+
+<img src="images/email.png" width="300" alt="One email with its suggestion"> <img src="images/apply-all.png" width="300" alt="Apply all suggestions">
+
+The AI can suggest what to do with a waiting email, and for which child and school. You need
+[your own Groq key](#groq-key). The first time, the bot asks before it sends anything. It sends the sender, the
+subject, the first part of the text and the names of files to Groq. It does not send the files.
+
+**One email:** open it and tap **🤖 Suggest**, then **🤖 Apply: …** or any other button.
+
+**All of them:**
+
+1. Under the list, tap **🤖 Suggest for all**. From 10 emails it warns you first, because checking uses your key's
+   limits. **⏹ Stop** ends it.
+2. 👉 marks the suggested button under each email.
+3. Tap **🤖 Apply all suggestions**. It lists up to 10, each with what will happen.
+4. Tap **✅ Apply**.
+
+Nothing is decided until you tap. A suggestion can be wrong: check the address before you choose ⭐ or 🚫. If your
+key reaches its limit, **🤖 Continue** appears.
+
+### 📇 Senders: change your mind
+
+<img src="images/senders.png" width="300" alt="The Senders screen">
+
+Tap **📇 Senders** on the home screen. It has **⭐ Always read**, **👪 Parents**, **🚫 Always skip** and **⏭ Skipped**.
+
+- Open a list and tap a number to move that sender or **🗑 Remove from the list**.
+- **➕ Add a sender**: send an address, or a whole domain like `@oakschool.example`.
+- Under **⏭ Skipped**, tap **↩** and a number to make that email wait again.
+
+### Two things at once
+
+"⚠️ Robin has two things on …": tap **Going:** and the one your child goes to, or **Both**.
+
+### The school changed an event you edited
+
+Tap **Use the school's** or **Keep mine**.
+
+### A document it can't open
+
+When an email links a document the planner can't open, it asks for it. **Reply to that message** with the file or a
+photo, or forward it to the school Gmail.
+
+### Weekly events and breaks
+
+| It says | Tap |
+|---|---|
+| 🔁 Added, and the email gave no end date | **Keep this** or **Another end date** |
+| 🔁 It ends soon. Continue after the break? | **Continue** or **Let it end** |
+| 🔁 The school's email changes or stops it | **Yes, change all** / **Yes, stop it**, or **Keep as it is** |
+| 🏖 The school's break differs from yours | **Use the school's** or **Keep mine** |
+
+## 9. Settings
+
+<img src="images/settings.png" width="300" alt="The settings screen">
+
+Admins only. Tap **⚙️ Settings** or send `/settings`.
+
+### 👧 Kids & schools
+
+**Kids**, **Schools** and **Family name**. **🏖 Breaks** shows each school's breaks:
+
+- **➕ Add a break**: send `Name | first day | last day`, such as `Winter break | 21 Dec | 3 Jan`.
+- **Fall**, **Winter**, **Spring** switch a usual date on or off for that school. Winter is on at first, and summer
+  is always on. **Default dates** changes them.
+
+### 📬 Email
+
+**Mailbox**, **📇 Senders**, **📭 Waiting emails**, **Forwarding guide** and **Gmail's confirmation code**.
+
+### 📅 Calendar & AI
+
+**Calendar**, **Groq key**, **Time zone**.
+
+- **From a shared calendar to Google sign-in:** tap **🔗 Connect Google Calendar (beta)**. Upcoming events the planner
+  added are copied into the School Planner calendar.
+- **From Google sign-in to sharing:** tap **🔌 Share a calendar instead**. Best is to share the School Planner calendar
+  itself, so nothing needs copying.
+
+After a copy, the old calendar still has those events: hide it in Google Calendar.
+
+### ⏰ Messages
+
+- The time and days of each message: tap the buttons, or type `07:00 mon tue wed` or `off`.
+- **To-do days ahead**: how far ahead the morning message lists to-dos.
+- **Cancelled events**: show them or not.
+- **Pause messages**: for a day, a week, two weeks, a month, or until a date. School updates and "two things at once"
+  questions still come, and emails are still read.
+
+### 🔒 Privacy & data
+
+**📝 My agreement** and **🗑 Delete family**.
+
+## 10. Family members
+
+Admins only. Tap **👪 Members** or send `/members`.
+
+**Invite someone**
+
+1. Tap **➕ Invite** (or send `/invite`) and choose **admin**, **caregiver** or **viewer**.
+2. Send the link to that person. It works once, for 48 hours.
+3. When they open it, tap **Confirm**.
+
+**Change a role or remove someone:** tap the name. A family always needs one admin. After removing someone, remove
+them from your Telegram group too.
+
+**Two families.** One person can belong to two. **⇄ Other family** on the home screen switches.
+
+## 11. Something is wrong
+
+| What you see | What to do |
+|---|---|
+| An email isn't in the calendar | Look in **📭 Waiting emails** and **📇 Senders → ⏭ Skipped**. Check it reached the school Gmail. The mailbox is checked every 15 minutes. |
+| A date or child is wrong | Fix it with **✏️ Edit event**. Check the child's grade, class and teachers under **Kids**. |
+| "I can't write to your calendar" | Under **Calendar**, check the calendar is still shared with **Make changes to events**. |
+| "Google no longer lets me use the calendar" | Tap **🔗 Reconnect Google**, or **Share a calendar instead**. Your emails wait; nothing is lost. |
+| "Gmail did not accept the mailbox password" | Create a new app password and set it under **⚙️ Settings → 📬 Email → Mailbox**. |
+| "… has been waiting for over a day" | Usually the AI's limit. [Your own Groq key](#groq-key) helps. |
+| **🔁 Retry failed emails** on the home screen | Tap it. If it fails again, read that email yourself. |
+| No messages arrive | Check **⏰ Messages** isn't paused or off. An empty day sends nothing. |
+| A button does nothing | It is from an old message. Send `/menu`. |
+
+Still stuck? Ask the person who runs your planner. Tell them what you tapped, what you saw and when. **Never send
+them a password or key.**
+
+## 12. Privacy and leaving
+
+**Stored on the server of the person who runs your planner:** your children and schools, parents' addresses, family
+members, and which events came from which email. The mailbox password, Groq key and Google access are stored
+encrypted. Whoever runs the server can technically read what is stored.
+
+- Whole emails and attachments are not kept. A waiting email stays in your mailbox.
+- The note of an email's sender, subject and date is deleted after 90 days.
+- To find dates, the text of school emails and documents is sent to **Groq**.
+- Your events are in Google Calendar.
+
+`/privacy` shows what you agreed to.
+
+**Leaving**
+
+1. Send `/delete_family` and type the family name to confirm. This can't be undone. Copies stay in backups for up to
+   7 days, and the record of your agreement is kept.
+2. Delete the [app password](https://myaccount.google.com/apppasswords) of the school Gmail.
+3. Stop sharing your calendar, or check [your Google connections](https://myaccount.google.com/connections).
+4. Turn off the forwarding filter in your own Gmail.
+
+Events already in your calendar stay there.
+
+---
+
+## Quick reference
+
+| Button | Command | Who |
+|---|---|---|
+| 🏠 Menu | `/menu`, `/start` | everyone |
+| 📅 Today, 🌙 Tomorrow | `/today`, `/tomorrow` | admin, caregiver |
+| 🗓 Week | `/week` | everyone |
+| 🗓 Month, 🗓 Year, 🔎 Dates | | admin, caregiver |
+| ✅ To-dos | `/action_done`, `/actions` | admin, caregiver |
+| 🔕 Mute | `/event_mute` | admin, caregiver |
+| ➕ Add, ✏️ Edit, 🗑 Delete event | `/add_event`, `/edit_event`, `/delete_event` | admin, caregiver |
+| 📭 Waiting emails | `/held` | admin |
+| 📇 Senders | | admin |
+| 👪 Members, ➕ Invite | `/members`, `/invite` | admin |
+| ⚙️ Settings | `/settings`, `/setup` | admin |
+| | `/link_group` (in the group) | admin |
+| 📝 My agreement | `/privacy` | everyone |
+| 🗑 Delete family | `/delete_family` | admin |
