@@ -439,8 +439,12 @@ them from your Telegram group too.
 | No messages arrive | Check **⏰ Messages** isn't paused or off. An empty day sends nothing. |
 | A button does nothing | It is from an old message. Send `/menu`. |
 
-Still stuck? Ask the person who runs your planner. Tell them what you tapped, what you saw and when. **Never send
-them a password or key.**
+### Problems and ideas
+
+Still stuck, or have an idea? Ask the person who runs your planner first, or write to
+[LimeBitLabs@gmail.com](mailto:LimeBitLabs@gmail.com). Say what you tapped, what you saw and when.
+
+**Never send a password or key.** Cover children's names, schools and addresses in screenshots.
 
 ## 12. Privacy and leaving
 
