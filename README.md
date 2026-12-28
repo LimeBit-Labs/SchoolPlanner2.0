@@ -65,7 +65,7 @@ Tap your city, or send the name of your time zone, such as `Europe/Paris`.
 
 ### Step 3. Schools and activities
 
-Send one message for each school or club, like this:
+Send one message for each school or club, as `Name | email addresses`: the addresses it sends email from. For example:
 
 ```text
 Oak School | @oakschool.example, coach@example.com
@@ -73,8 +73,9 @@ Oak School | @oakschool.example, coach@example.com
 
 - `@oakschool.example` means anyone with an address at that domain. Use it only for a domain that belongs to the school.
   For gmail.com and similar, send the full address.
-- A club that sends no email: send its name alone.
-- Sending the same name again replaces its addresses.
+- No email, for example a school or club that only uses Telegram? Send just its name, **without `|`**:
+  `Chess Club`. To get its events in, forward its messages to the bot (see [Add, change, delete](#7-add-change-delete)).
+- Sending the same name again replaces its email addresses.
 
 Tap **Done** when all are in.
 
@@ -290,6 +291,8 @@ invite (up to 20 MB, up to 10 messages at once).
 2. The bot shows what it understood. Nothing is written yet.
 3. Tap **✅ Add all**, or **Choose** to tick some and then **✅ Add ticked**.
 
+For a weekly event, **📆 End date** under the preview sets its last day before you add it.
+
 **Change an event:** tap **✏️ Edit event**, pick it, change the fields, tap **✅ Save**.
 
 **Delete an event:** tap **🗑 Delete event**, pick it, tap **🗑 Yes, delete**. For a weekly event you can delete one date
@@ -366,6 +369,7 @@ photo, or forward it to the school Gmail.
 |---|---|
 | 🔁 Added, and the email gave no end date | **Keep this** or **Another end date** |
 | 🔁 It ends soon. Continue after the break? | **Continue** or **Let it end** |
+| 🔁 One of its last three dates is tomorrow | **Change the end date** or **Let it end** (no more reminders) |
 | 🔁 The school's email changes or stops it | **Yes, change all** / **Yes, stop it**, or **Keep as it is** |
 | 🏖 The school's break differs from yours | **Use the school's** or **Keep mine** |
 
@@ -377,11 +381,14 @@ Admins only. Tap **⚙️ Settings** or send `/settings`.
 
 ### 👧 Kids & schools
 
-**Kids**, **Schools** and **Family name**. **🏖 Breaks** shows each school's breaks:
+**Kids**, **Schools** and **Family name**. **🏖 Breaks** shows each school's coming breaks with their
+dates. Those marked *(default)* are usual dates. Tap a school to change them:
 
+- **✏️** changes the dates of a break. **🗑 Remove** deletes one you or the school added.
+- With more than one school, a saved break can be for **that school only** or **All schools**.
 - **➕ Add a break**: send `Name | first day | last day`, such as `Winter break | 21 Dec | 3 Jan`.
 - **Fall**, **Winter**, **Spring** switch a usual date on or off for that school. Winter is on at first, and summer
-  is always on. **Default dates** changes them.
+  is always on. **Default dates** changes the usual dates, for every year.
 
 ### 📬 Email
 
