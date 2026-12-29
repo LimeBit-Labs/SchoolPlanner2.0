@@ -29,7 +29,7 @@ School email goes in. Calendar events and reminders come out. You talk to the pl
 |---|---|
 | **admin** | everything, including settings, members and waiting emails |
 | **caregiver** | see the schedule, tick off to-dos, mute, add, change and delete events |
-| **viewer** | see the week ahead |
+| **viewer** | see the week ahead, and change their own notifications |
 
 It never changes or deletes your emails. With Google sign-in it can only reach the calendar it made itself. With a
 shared calendar it can only reach the calendar you shared.
@@ -217,11 +217,16 @@ too. **❓ Help** has a **📖 Manual** button that opens this page.
 
 **Messages the planner sends by itself**
 
-| Message | When (you can change it) | Who gets it |
+| Message | When (you can change it, see below) | Who gets it |
 |---|---|---|
 | Today | 07:00, Monday to Friday | admins, caregivers |
 | Tomorrow | 19:30, Sunday to Thursday | admins, caregivers |
-| The week ahead | Sunday 18:00 | admins, viewers |
+| The week ahead | Sunday 18:00 | admins, caregivers, viewers |
+
+**Your own settings.** Tap **⏰ Notifications** on the home screen to change the time and days of your messages, how
+far ahead to-dos are listed, whether cancelled events show, or to pause them. This changes only what you get.
+Until you change a setting you follow the family's, which an admin sets. A setting you changed is marked **✏️ yours**
+and no longer follows the family's changes to it. Only an admin can put it back.
 
 A day with nothing on it gets no message. **⚡ School update** comes at once when an email changes something for today
 or tomorrow.
@@ -246,7 +251,7 @@ Everyone in the group can read what the bot posts, also someone you removed from
 | **NO SCHOOL –** | no school that day |
 | **EARLY DISMISSAL** | school ends earlier; the time is in the title |
 | **CHECK –** or ❓ | the planner isn't sure. Check the school's email |
-| **CANCELLED** | the school called it off. You can hide these under Settings → Messages |
+| **CANCELLED** | the school called it off. You can hide these under **⏰ Notifications** on the home screen |
 | **DONE –** | a to-do you ticked off |
 | **FYI –** | nothing for your children to do or attend |
 | ⚠️ | early pickup or no school, or two things at the same time |
@@ -425,13 +430,21 @@ dates. Those marked *(default)* are usual dates. Tap a school to change them:
 
 After a copy, the old calendar still has those events: hide it in Google Calendar.
 
-### ⏰ Messages
+### ⏰ Notifications
+
+These are the family's settings: they reach everyone who has not changed them under their own **⏰ Notifications** on
+the home screen. The family group always follows them.
+
+- **Apply family settings to everyone** appears when someone has their own. It names them, asks you to confirm, then
+  clears their changes, yours too.
+- A time that has passed today starts on its next day, and the screen says when.
 
 - The time and days of each message: tap the buttons, or type `07:00 mon tue wed` or `off`.
 - **To-do days ahead**: how far ahead the morning message lists to-dos.
 - **Cancelled events**: show them or not.
 - **Pause messages**: for a day, a week, two weeks, a month, or until a date. School updates and "two things at once"
-  questions still come, and emails are still read.
+  questions still come, and emails are still read. Urgent emails always come. Someone who resumes or pauses for
+  themselves keeps their own choice. Admin reminders about waiting emails and ending events follow the family's pause.
 
 ### 🔒 Privacy & data
 
@@ -466,7 +479,7 @@ them from your Telegram group too.
 | "… was moved in the mailbox before I read it" | Open `/held` and allow it again, if you know the sender. |
 | "… has been waiting for over a day" | Usually the AI's limit. [Your own Groq key](#groq-key) helps. |
 | **🔁 Retry failed emails** on the home screen | Tap it. If it fails again, read that email yourself. |
-| No messages arrive | Check **⏰ Messages** isn't paused or off. An empty day sends nothing. |
+| No messages arrive | Check your own **⏰ Notifications** on the home screen isn't paused or off. An empty day sends nothing. |
 | A button does nothing | It is from an old message. Send `/menu`. |
 
 ### Problems and ideas
@@ -528,6 +541,7 @@ Events already in your calendar stay there.
 | 📅 Today, 🌙 Tomorrow | `/today`, `/tomorrow` | admin, caregiver |
 | 🗓 Week | `/week` | everyone |
 | 🗓 Month, 🗓 Year, 🔎 Dates | | admin, caregiver |
+| ⏰ Notifications (your own) | | everyone |
 | ✅ To-dos | `/action_done`, `/actions` | admin, caregiver |
 | 🔕 Mute | `/event_mute` | admin, caregiver |
 | ➕ Add, ✏️ Edit, 🗑 Delete event | `/add_event`, `/edit_event`, `/delete_event` | admin, caregiver |
