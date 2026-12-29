@@ -233,8 +233,9 @@ or tomorrow.
 
 **🚨 Urgent school email** goes to admins, caregivers and the family group as soon as a new email from a listed school
 or parent address speaks of a lockdown or an evacuation, of an early pickup or a closure today, or of school being closed
-tomorrow. The planner only matches English words in the subject and text, not in attachments, so it can miss one or
-raise one for a drill. Keep the school's own alerts on.
+tomorrow. The planner only matches words, in English, French, Russian and Ukrainian, in the subject and text, not in
+attachments, so it can miss one or raise one for a drill. Keep the school's own alerts on. For a ticked language (see
+[Settings](#9-settings)) it also says in English what the words are about.
 
 **The family group.** To get the messages in a family chat, add the bot to the group and send `/link_group` there.
 Everyone in the group can read what the bot posts, also someone you removed from the family. To stop it, tap
@@ -418,6 +419,13 @@ dates. Those marked *(default)* are usual dates. Tap a school to change them:
 ### 📬 Email
 
 **Mailbox**, **📇 Senders**, **📭 Waiting emails**, **Forwarding guide** and **Gmail's confirmation code**.
+
+**🌍 Translate to English:** emails in English, French, Russian or Ukrainian are all read, and the language is found by
+itself. Tap **French**, **Russian** or **Ukrainian** to choose which of them are turned into English; at first only French.
+
+- **Ticked:** the title is English with the school's title after it, such as `Museum trip (Sortie au musée)`. Details are English.
+- **Not ticked:** everything stays in the email's language.
+- It is for the whole family and for new emails. Events already on the calendar keep their text.
 
 ### 📅 Calendar & AI
 
