@@ -226,7 +226,7 @@ too. **❓ Help** has a **📖 Manual** button that opens this page.
 **Your own settings.** Tap **⏰ Notifications** on the home screen to change the time and days of your messages, how
 far ahead to-dos are listed, whether cancelled events show, or to pause them. This changes only what you get.
 Until you change a setting you follow the family's, which an admin sets. A setting you changed is marked **✏️ yours**
-and no longer follows the family's changes to it. Only an admin can put it back.
+and no longer follows the family's changes to it. Tap **↩ Follow the family** to go back.
 
 A day with nothing on it gets no message. **⚡ School update** comes at once when an email changes something for today
 or tomorrow.
@@ -443,8 +443,9 @@ After a copy, the old calendar still has those events: hide it in Google Calenda
 These are the family's settings: they reach everyone who has not changed them under their own **⏰ Notifications** on
 the home screen. The family group always follows them.
 
-- **Apply family settings to everyone** appears when someone has their own. It names them, asks you to confirm, then
-  clears their changes, yours too.
+- **Apply family settings to everyone** clears the changes people made for themselves, yours too. It names them and asks
+  you to confirm.
+- **↩ Use the default times** appears when your family chose its own times. It goes back to the planner's default ones.
 - A time that has passed today starts on its next day, and the screen says when.
 
 - The time and days of each message: tap the buttons, or type `07:00 mon tue wed` or `off`.
