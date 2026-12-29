@@ -232,7 +232,8 @@ tomorrow. The planner only matches English words in the subject and text, not in
 raise one for a drill. Keep the school's own alerts on.
 
 **The family group.** To get the messages in a family chat, add the bot to the group and send `/link_group` there.
-Everyone in the group can read what the bot posts.
+Everyone in the group can read what the bot posts, also someone you removed from the family. To stop it, tap
+**👥 Unlink the Telegram group** under **⚙️ Settings → 👧 Kids & schools**.
 
 ## 5. Reading the calendar
 
@@ -461,6 +462,8 @@ them from your Telegram group too.
 | "I can't write to your calendar" | Under **Calendar**, check the calendar is still shared with **Make changes to events**. |
 | "Google no longer lets me use the calendar" | Tap **🔗 Reconnect Google**, or **Share a calendar instead**. Your emails wait; nothing is lost. |
 | "Gmail did not accept the mailbox password" | Create a new app password and set it under **⚙️ Settings → 📬 Email → Mailbox**. |
+| "Your Groq key has reached its limit" | Nothing to do. The emails wait and are tried again. |
+| "… was moved in the mailbox before I read it" | Open `/held` and allow it again, if you know the sender. |
 | "… has been waiting for over a day" | Usually the AI's limit. [Your own Groq key](#groq-key) helps. |
 | **🔁 Retry failed emails** on the home screen | Tap it. If it fails again, read that email yourself. |
 | No messages arrive | Check **⏰ Messages** isn't paused or off. An empty day sends nothing. |
@@ -493,14 +496,17 @@ encrypted. Whoever runs the server can technically read what is stored.
 - The note of an email's sender, subject and date is deleted after 90 days.
 - An event keeps the line of the email it came from. The words behind an urgent alert are kept until it is sent, for about
   a day at most.
-- To find dates, the text of school emails and documents is sent to **Groq**.
+- To find dates, the text of school emails and documents, and what you send to the bot, goes to **Groq**. To tell which
+  dates are for whom, your children's names, grades, classes and teachers, their groups and your notes about them are
+  sent too.
 - Your events are in Google Calendar.
 
 **No guarantee.** The planner does its best, but it can miss an email or get it wrong, and a notification, including an
 urgent one, can be late or not arrive. Whoever runs your planner, and LimeBit Labs, accept no responsibility for that,
 or for any missed email. Keep your school's own alerts switched on and check important emails yourself.
 
-`/privacy` shows what you agreed to.
+`/privacy` shows what you agreed to. When the agreement changes, the bot asks a family admin again, once a day until
+someone answers. After a no, nothing more is sent to Groq: school emails wait until an admin agrees, or you leave.
 
 **Leaving**
 
