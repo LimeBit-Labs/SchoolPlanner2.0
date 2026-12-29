@@ -226,6 +226,12 @@ too. **❓ Help** has a **📖 Manual** button that opens this page.
 A day with nothing on it gets no message. **⚡ School update** comes at once when an email changes something for today
 or tomorrow.
 
+**🚨 Urgent school email** goes to admins, caregivers and the family group as soon as a new email from a listed school
+or parent address speaks of a lockdown or an evacuation, of an early pickup or a closure today, or of school being closed
+tomorrow. The planner only
+matches English words in the subject and text, not in attachments, so it can miss one or raise one for a drill. Keep the
+school's own alerts on.
+
 **The family group.** To get the messages in a family chat, add the bot to the group and send `/link_group` there.
 Everyone in the group can read what the bot posts.
 
@@ -281,8 +287,9 @@ Admins and caregivers, in the private chat.
 3. Answer: who, title, date, time, repeat, place, what to bring.
 4. Check the summary and tap **✅ Save**.
 
-**Weekly events.** At "Does it happen again?" tap **Every week**, pick the days, then the last date. The planner
-offers the day before the next school break.
+**Weekly events.** At "Does it happen again?" tap **Every week**, pick the days, then the last date. Tap the day
+before one of the next three school breaks, or the day that break ends, or type a date. An event that ends before the
+next break moves with it if the break's dates change; another date stays as you chose it.
 
 **Add by forwarding.** Send the bot a message, a picture, a PDF, a Word, PowerPoint or Excel file, or a calendar
 invite (up to 20 MB, up to 10 messages at once).
@@ -291,7 +298,9 @@ invite (up to 20 MB, up to 10 messages at once).
 2. The bot shows what it understood. Nothing is written yet.
 3. Tap **✅ Add all**, or **Choose** to tick some and then **✅ Add ticked**.
 
-For a weekly event, **📆 End date** under the preview sets its last day before you add it.
+For a weekly event, **📆 End date** under the preview sets its last day before you add it, with the same break
+buttons. **✏️ Edit event → Change the end date** has them too. A weekly event from an old message with no end date
+starts from today. While it reads, the bot shows **🤔 Thinking…**.
 
 **Change an event:** tap **✏️ Edit event**, pick it, change the fields, tap **✅ Save**.
 
