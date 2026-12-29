@@ -228,9 +228,8 @@ or tomorrow.
 
 **🚨 Urgent school email** goes to admins, caregivers and the family group as soon as a new email from a listed school
 or parent address speaks of a lockdown or an evacuation, of an early pickup or a closure today, or of school being closed
-tomorrow. The planner only
-matches English words in the subject and text, not in attachments, so it can miss one or raise one for a drill. Keep the
-school's own alerts on.
+tomorrow. The planner only matches English words in the subject and text, not in attachments, so it can miss one or
+raise one for a drill. Keep the school's own alerts on.
 
 **The family group.** To get the messages in a family chat, add the bot to the group and send `/link_group` there.
 Everyone in the group can read what the bot posts.
@@ -299,8 +298,19 @@ invite (up to 20 MB, up to 10 messages at once).
 3. Tap **✅ Add all**, or **Choose** to tick some and then **✅ Add ticked**.
 
 For a weekly event, **📆 End date** under the preview sets its last day before you add it, with the same break
-buttons. **✏️ Edit event → Change the end date** has them too. A weekly event from an old message with no end date
-starts from today. While it reads, the bot shows **🤔 Thinking…**.
+buttons. **✏️ Edit event → Change the end date** has them too. If an old message gives no end date and its break is
+already over, the event starts on its next day from today on. While it reads, the bot shows **🤔 Thinking…**.
+
+You can forward reminders too, such as "practice this week as usual, none on 1 January". The preview says what each part
+would do:
+
+| The preview says | It means |
+|---|---|
+| **✖ Cancel** | that one date is cancelled when you tap **✅ Add all**; the other weeks stay |
+| **🔁 Change** | the event on the calendar is changed when you tap **✅ Add all** |
+| **Already on the calendar** | nothing is added |
+| **⚠️ I can't find what to change** | nothing is on the calendar that day, or more than one event fits. Nothing changes |
+| **⚠️ Every date is already past** | nothing is added |
 
 **Change an event:** tap **✏️ Edit event**, pick it, change the fields, tap **✅ Save**.
 
@@ -481,6 +491,8 @@ encrypted. Whoever runs the server can technically read what is stored.
 
 - Whole emails and attachments are not kept. A waiting email stays in your mailbox.
 - The note of an email's sender, subject and date is deleted after 90 days.
+- An event keeps the line of the email it came from. The words behind an urgent alert are kept until it is sent, for about
+  a day at most.
 - To find dates, the text of school emails and documents is sent to **Groq**.
 - Your events are in Google Calendar.
 
