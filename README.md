@@ -219,7 +219,7 @@ too. **❓ Help** has a **📖 Manual** button that opens this page.
 
 | Message | When (you can change it, see below) | Who gets it |
 |---|---|---|
-| Today | 07:00, Monday to Friday | admins, caregivers |
+| Today | 06:00, Monday to Friday | admins, caregivers |
 | Tomorrow | 19:30, Sunday to Thursday | admins, caregivers |
 | The week ahead | Sunday 18:00 | admins, caregivers, viewers |
 
