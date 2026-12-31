@@ -493,7 +493,8 @@ that one browser.
 This applies only when your family turned on use away from home.
 
 - **A message at every sign-in from outside** names the browser, the country and the time. If it wasn't you, press
-  **Not me**: every browser is signed out.
+  **Not me**: every browser is signed out. If it was you,
+  press **It was me**; nothing changes.
 - **Some changes wait for your yes in Telegram.** The page says "Confirm this in Telegram. It waits 5 minutes." and the bot
   sends you **Confirm** and **Not me**. Press **Confirm** only if you just did it yourself. **Not me** changes nothing and
   signs out every browser.
