@@ -165,7 +165,7 @@ Google's help: [forwarding](https://support.google.com/mail/answer/10957), [filt
 
 ### Step 10. Did it work?
 
-The bot says **All set**. It checks the mailbox every 15 minutes and, the first time, reads the last 3 days of mail.
+The bot says **All set**. It checks the mailbox every 15 minutes (your administrator may set it longer) and, the first time, reads the last 3 days of mail.
 Tap **📅 Today** or **🗓 Week** to see what is on the calendar. An email from a sender you didn't list is not read: it
 waits for you under **📭 Waiting emails**.
 
@@ -422,6 +422,10 @@ dates. Those marked *(default)* are usual dates. Tap a school to change them:
 
 **Mailbox**, **📇 Senders**, **📭 Waiting emails**, **Forwarding guide** and **Gmail's confirmation code**.
 
+**🕒 Last check** shows when your mailbox was last looked in and whether it worked, and below it how often that happens.
+Your administrator sets how often: every 15 minutes, 30 minutes, hour or 3 hours. **Check now** looks at once, and tells
+you what it found. One mailbox can be checked once in 5 minutes. Only family admins see this.
+
 **🌍 Translate to English:** emails in English, French, Russian or Ukrainian are all read, and the language is found by
 itself. Tap **French**, **Russian** or **Ukrainian** to choose which of them are turned into English; at first only French.
 
@@ -480,8 +484,36 @@ You can also use the planner as a web page, on a phone or a computer. Telegram s
 2. Tap the button in the bot's message, or open the address it shows and type the code.
 3. Tick **This is my own device** only if it is yours. A shared computer is then signed out sooner.
 
-A code works once, for 5 minutes. **Never give it to anyone:** it opens the planner as you. The bot tells you when someone
-signs in as you; **Sign out everywhere** ends every browser at once. **Sign out** on the page ends that one.
+A code works once, for 5 minutes. **Never give it to anyone:** it opens the planner as you. **Sign out** on the page ends
+that one browser.
+
+### Away from home: the sign-in message and confirming
+
+This applies only when your family turned on use away from home.
+
+- **A message at every sign-in from outside** names the browser, the country and the time. If it wasn't you, press
+  **Not me**: every browser is signed out.
+- **Some changes wait for your yes in Telegram.** The page says "Confirm this in Telegram. It waits 5 minutes." and the bot
+  sends you **Confirm** and **Not me**. Press **Confirm** only if you just did it yourself. **Not me** changes nothing and
+  signs out every browser.
+
+| Waits for a yes | Does not |
+|---|---|
+| Making someone an admin, or an invite link for an admin | Other role changes and invites, removing a member |
+| Accepting anyone who asked to join | Refusing them |
+| Replacing the mailbox or its password, the calendar, or your Groq key; removing the key | The first one, during setup |
+| Deleting the family | |
+
+  Your family's other admins are told what was confirmed. An invite link for a new admin comes to you in Telegram only. **Connect Google** is finished in Telegram, not on the page.
+- **A family admin stays signed in from outside for at most a day**, and is signed out after 2 hours without use.
+- **Too many wrong codes** from one network address block it for 7 days, also for people at home, who reach this address
+  through the same network. The person who runs your planner can lift it.
+
+### Who is signed in
+
+- **Signed-in browsers**, in the menu behind the person icon, lists your own, each with **Sign out**.
+- A family admin also sees **Signed in now** at the bottom of **Family**: every member's browsers, at home or outside, the
+  country and when. The network address is not shown there.
 
 ### What you can do there
 
@@ -512,9 +544,22 @@ Today, Calendar and To-dos have the same top. On all three:
 
 Comments are seen in the browser only, not in Telegram or Google Calendar, and are deleted after a year.
 
-**Settings**, **Setup** and **My families** work like the chat with the bot: tap a button, or type an answer and tap
-**Send**. Linking a Telegram group is done in the group itself. **Classic look** shows all of the bot's screens that way;
-if your pages already look like that, this list of pages doesn't apply to you.
+**Settings** has five tabs: **Kids & schools** (also breaks and the family's name), **Email**, **Calendar & AI**,
+**Notifications** and **Privacy & access**. Fill in the form and press **Save**. **Edit** and **Remove** are beside each
+item; removing asks first. A password or key is never shown back: the page only says that it is saved.
+
+<img src="images/portal-settings.png" width="600" alt="Settings in the browser, the Kids & schools tab">
+
+**Setup** is the same seven steps as in Telegram, one page each: time zone, schools and activities, children, parents'
+addresses, school mailbox, calendar and AI key. You can start in one and finish in the other.
+
+<img src="images/portal-setup.png" width="600" alt="Step 2 of setup in the browser">
+
+**My families** lists your families, with **Rename** and **Members**, **Delete** for one that is switched off or never
+finished setup, and a box to ask for a new family. A Telegram group is still linked in the group itself.
+
+**Classic look** shows the bot's own screens instead; if your pages already look like that, this list of pages doesn't
+apply to you.
 
 ## 11. Family members
 
@@ -537,11 +582,12 @@ one you used last. **🏡 My families** adds, renames and deletes families (fami
 
 | What you see | What to do |
 |---|---|
-| An email isn't in the calendar | Look in **📭 Waiting emails** and **📇 Senders → ⏭ Skipped**. Check it reached the school Gmail. The mailbox is checked every 15 minutes. |
+| An email isn't in the calendar | Look in **📭 Waiting emails** and **📇 Senders → ⏭ Skipped**. Check it reached the school Gmail. **📬 Email** shows when the mailbox was last checked; **Check now** looks at once. |
 | A date or child is wrong | Fix it with **✏️ Edit event**. Check the child's grade, class and teachers under **Kids**. |
 | "I can't write to your calendar" | Under **Calendar**, check the calendar is still shared with **Make changes to events**. |
 | "Google no longer lets me use the calendar" | Tap **🔗 Reconnect Google**, or **Share a calendar instead**. Your emails wait; nothing is lost. |
 | "Gmail did not accept the mailbox password" | Create a new app password and set it under **⚙️ Settings → 📬 Email → Mailbox**. |
+| Away from home the portal only says "Refused." | Too many wrong codes came from your network. Ask the person who runs your planner to unblock it. Telegram still works. |
 | "Your Groq key has reached its limit" | Nothing to do. The emails wait and are tried again. |
 | "… was moved in the mailbox before I read it" | Open `/held` and allow it again, if you know the sender. |
 | "… has been waiting for over a day" | Usually the AI's limit. [Your own Groq key](#groq-key) helps. |
