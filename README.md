@@ -417,6 +417,7 @@ dates. Those marked *(default)* are usual dates. Tap a school to change them:
 - **➕ Add a break**: send `Name | first day | last day`, such as `Winter break | 21 Dec | 3 Jan`.
 - **Fall**, **Winter**, **Spring** switch a usual date on or off for that school. Winter is on at first, and summer
   is always on. **Default dates** changes the usual dates, for every year.
+- A break, your own or a usual one, lasts at most 100 days.
 
 ### 📬 Email
 
@@ -508,6 +509,7 @@ This applies only when your family turned on use away from home.
 - **A family admin stays signed in from outside for at most a day**, and is signed out after 2 hours without use.
 - **Too many wrong codes** from one network address block it for 7 days, also for people at home, who reach this address
   through the same network. The person who runs your planner can lift it.
+- **A mailbox password, calendar or key entered in a browser** is checked at most 10 times an hour.
 
 ### Who is signed in
 
