@@ -470,7 +470,8 @@ You can also use the planner as a web page, on a phone or a computer. Telegram s
 
 1. The person who runs your planner offers it to your family.
 2. An admin of your family turns on **⚙️ Settings → 🔒 Privacy & data → 🌍 Enable family portal**. It is also under
-   **🏡 My families**. Read the notice first: the pages travel through Cloudflare, a US company.
+   **🏡 My families**. Read the notice first: the pages travel through Cloudflare, a US company, and so does anything an
+   admin types there, passwords and keys included.
 3. If you belong to more than one family that has the browser pages, each of them has it turned on.
 
 ### Signing in
@@ -488,24 +489,31 @@ signs in as you; **Sign out everywhere** ends every browser at once. **Sign out*
 |---|---|---|
 | **Today** | what to do, bring and wear; today and tomorrow | admin, caregiver |
 | **Calendar** | the next 7 days, 30 days, 12 months, or your own dates | admin, caregiver; a viewer sees the week |
-| **To-dos** | overdue, coming and finished, or your own dates | admin, caregiver |
+| **To-dos** | overdue, coming and finished: the next 30 days to start with, or another range | admin, caregiver |
 | **Inbox** | waiting and skipped emails | admin |
 | **Notifications** | your own message times | everyone |
+| **Family** | members and invitations | admin |
+| **Settings**, **Setup** | the family's settings, mailbox, calendar and key | admin |
+| **My families** | add, rename and delete families | admin |
 
-On Today, Calendar and To-dos:
+Today, Calendar and To-dos have the same top. On all three:
 
+- **Next 7 days**, **Next 30 days** and **Next 12 months** pick a range; **From** and **To** take your own dates. On Today
+  they take you to the calendar.
 - **Tap a title** to open or change the event.
 - **Done** ticks a to-do off. You can write a comment first. A to-do and its deadline are ticked together.
 - **Undo** brings it back. **Delete** asks you first.
 - **Search** looks through titles, places, things to bring, children's names and comments. Without dates it covers the
   last 30 days and the next 11 months.
-- **Child** and **School** narrow the list.
+- **Child** and **School** narrow the list, where your family has more than one.
+- **Back** from an event returns to the list with the same dates, search, child and school.
 
 **Add event** and **Add from a message** work as in Telegram: you see what was found and choose before anything is added.
 
 Comments are seen in the browser only, not in Telegram or Google Calendar, and are deleted after a year.
 
-Members, settings and setup are changed in Telegram. **Classic look** shows the bot's own screens in the browser instead;
+**Settings**, **Setup** and **My families** work like the chat with the bot: tap a button, or type an answer and tap
+**Send**. Linking a Telegram group is done in the group itself. **Classic look** shows all of the bot's screens that way;
 if your pages already look like that, this list of pages doesn't apply to you.
 
 ## 11. Family members
