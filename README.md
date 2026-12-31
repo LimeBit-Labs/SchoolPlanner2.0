@@ -14,9 +14,10 @@ School Planner reads your school emails, puts the dates into a Google Calendar a
 7. [Add, change, delete](#7-add-change-delete)
 8. [When the planner asks you something](#8-when-the-planner-asks-you-something)
 9. [Settings](#9-settings)
-10. [Family members](#10-family-members)
-11. [Something is wrong](#11-something-is-wrong)
-12. [Privacy and leaving](#12-privacy-and-leaving)
+10. [The planner in a browser](#10-the-planner-in-a-browser)
+11. [Family members](#11-family-members)
+12. [Something is wrong](#12-something-is-wrong)
+13. [Privacy and leaving](#13-privacy-and-leaving)
 - [Quick reference](#quick-reference)
 
 ---
@@ -407,7 +408,8 @@ Admins only. Tap **⚙️ Settings** or send `/settings`.
 
 ### 👧 Kids & schools
 
-**Kids**, **Schools** and **Family name**. **🏖 Breaks** shows each school's coming breaks with their
+**Kids**, **Schools** and **Family name**. **🌐 Browser access** turns [the browser pages](#10-the-planner-in-a-browser)
+on or off for your family, if your planner offers them. **🏖 Breaks** shows each school's coming breaks with their
 dates. Those marked *(default)* are usual dates. Tap a school to change them:
 
 - **✏️** changes the dates of a break. **🗑 Remove** deletes one you or the school added.
@@ -457,9 +459,56 @@ the home screen. The family group always follows them.
 
 ### 🔒 Privacy & data
 
-**📝 My agreement** and **🗑 Delete family**.
+**📝 My agreement**, **🗑 Delete family** and, if your planner offers it, **🌍 Enable family portal**: see
+[The planner in a browser](#10-the-planner-in-a-browser).
 
-## 10. Family members
+## 10. The planner in a browser
+
+You can also use the planner as a web page, on a phone or a computer. Telegram stays where reminders arrive.
+
+**It is there only when all of these are on.** If not, you see no button for it.
+
+1. The person who runs your planner offers it to your family.
+2. An admin of your family turns on **⚙️ Settings → 🔒 Privacy & data → 🌍 Enable family portal**. It is also under
+   **🏡 My families**. Read the notice first: the pages travel through Cloudflare, a US company.
+3. If you belong to more than one family that has the browser pages, each of them has it turned on.
+
+### Signing in
+
+1. Tap **🌐 Open in browser** on the home screen, or send `/portal`.
+2. Tap the button in the bot's message, or open the address it shows and type the code.
+3. Tick **This is my own device** only if it is yours. A shared computer is then signed out sooner.
+
+A code works once, for 5 minutes. **Never give it to anyone:** it opens the planner as you. The bot tells you when someone
+signs in as you; **Sign out everywhere** ends every browser at once. **Sign out** on the page ends that one.
+
+### What you can do there
+
+| Page | What it is for | Who |
+|---|---|---|
+| **Today** | what to do, bring and wear; today and tomorrow | admin, caregiver |
+| **Calendar** | the next 7 days, 30 days, 12 months, or your own dates | admin, caregiver; a viewer sees the week |
+| **To-dos** | overdue, coming and finished, or your own dates | admin, caregiver |
+| **Inbox** | waiting and skipped emails | admin |
+| **Notifications** | your own message times | everyone |
+
+On Today, Calendar and To-dos:
+
+- **Tap a title** to open or change the event.
+- **Done** ticks a to-do off. You can write a comment first. A to-do and its deadline are ticked together.
+- **Undo** brings it back. **Delete** asks you first.
+- **Search** looks through titles, places, things to bring, children's names and comments. Without dates it covers the
+  last 30 days and the next 11 months.
+- **Child** and **School** narrow the list.
+
+**Add event** and **Add from a message** work as in Telegram: you see what was found and choose before anything is added.
+
+Comments are seen in the browser only, not in Telegram or Google Calendar, and are deleted after a year.
+
+Members, settings and setup are changed in Telegram. **Classic look** shows the bot's own screens in the browser instead;
+if your pages already look like that, this list of pages doesn't apply to you.
+
+## 11. Family members
 
 Admins only. Tap **👪 Members** or send `/members`.
 
@@ -473,9 +522,10 @@ Admins only. Tap **👪 Members** or send `/members`.
 **Change a role or remove someone:** tap the name. A family always needs one admin. After removing someone, remove
 them from your Telegram group too.
 
-**Two families.** One person can belong to two. **⇄ Other family** on the home screen switches.
+**Two families.** One person can belong to two. **⇄ Other family** on the home screen switches, and **🏠 Menu** opens the
+one you used last. **🏡 My families** adds, renames and deletes families (family admins).
 
-## 11. Something is wrong
+## 12. Something is wrong
 
 | What you see | What to do |
 |---|---|
@@ -490,6 +540,8 @@ them from your Telegram group too.
 | **🔁 Retry failed emails** on the home screen | Tap it. If it fails again, read that email yourself. |
 | No messages arrive | Check your own **⏰ Notifications** on the home screen isn't paused or off. An empty day sends nothing. |
 | A button does nothing | It is from an old message. Send `/menu`. |
+| No **🌐 Open in browser** button | See [what has to be on](#10-the-planner-in-a-browser). |
+| The browser says the code doesn't work | It works once, for 5 minutes. Send `/portal` for a new one. |
 
 ### Problems and ideas
 
@@ -508,7 +560,7 @@ If a link opens nothing, write to `LimeBitLabs@gmail.com`, start the subject wit
 
 **Never send a password or key.** Cover children's names, schools and addresses in screenshots.
 
-## 12. Privacy and leaving
+## 13. Privacy and leaving
 
 **Stored on the server of the person who runs your planner:** your children and schools, parents' addresses, family
 members, and which events came from which email. The mailbox password, Groq key and Google access are stored
@@ -522,6 +574,8 @@ encrypted. Whoever runs the server can technically read what is stored.
   dates are for whom, your children's names, grades, classes and teachers, their groups and your notes about them are
   sent too.
 - Your events are in Google Calendar.
+- If your family uses [the browser pages](#10-the-planner-in-a-browser), what you see there travels through Cloudflare,
+  which can technically read it. Comments on finished to-dos are stored on the server.
 
 **No guarantee.** The planner does its best, but it can miss an email or get it wrong, and a notification, including an
 urgent one, can be late or not arrive. Whoever runs your planner, and LimeBit Labs, accept no responsibility for that,
@@ -547,6 +601,7 @@ Events already in your calendar stay there.
 | Button | Command | Who |
 |---|---|---|
 | 🏠 Menu | `/menu`, `/start` | everyone |
+| 🌐 Open in browser | `/portal` | everyone, when it is on |
 | 📅 Today, 🌙 Tomorrow | `/today`, `/tomorrow` | admin, caregiver |
 | 🗓 Week | `/week` | everyone |
 | 🗓 Month, 🗓 Year, 🔎 Dates | | admin, caregiver |
