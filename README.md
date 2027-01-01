@@ -25,6 +25,8 @@ School Planner reads your school emails, puts the dates into a Google Calendar a
 ## 1. What it does
 
 School email goes in. Calendar events and reminders come out. You talk to the planner in a private chat in Telegram.
+If your planner offers it, you can also use the **family portal**, a web page for your family: see
+[The planner in a browser](#10-the-planner-in-a-browser). Reminders always arrive in Telegram.
 
 | Role | Can |
 |---|---|
@@ -253,7 +255,7 @@ Everyone in the group can read what the bot posts, also someone you removed from
 | **NO SCHOOL –** | no school that day |
 | **EARLY DISMISSAL** | school ends earlier; the time is in the title |
 | **CHECK –** or ❓ | the planner isn't sure. Check the school's email |
-| **CANCELLED** | the school called it off. You can hide these under **⏰ Notifications** on the home screen |
+| **CANCELLED** | the school called it off. See [Cancelled events](#cancelled-events) |
 | **DONE –** | a to-do you ticked off |
 | **FYI –** | nothing for your children to do or attend |
 | ⚠️ | early pickup or no school, or two things at the same time |
@@ -263,6 +265,18 @@ Everyone in the group can read what the bot posts, also someone you removed from
 **When the school changes a date**, the planner moves the event. If you had changed that event by hand, it asks you
 first. **When you delete an event, it stays deleted**, even if the school writes about it again.
 
+### Cancelled events
+
+When you **ask** for a schedule, in the bot or in the family portal, a cancelled event is always there, struck through
+and marked **(cancelled)**, without the things to bring.
+
+The messages the planner sends by itself (the morning message, the evening message and the Sunday week ahead) **leave
+cancelled events out** unless you switch them on under **⏰ Notifications**. It is off at first.
+
+Two warnings don't depend on that switch: **⚡ School update**, when an email cancels something for today or tomorrow,
+and **🚨 Urgent school email**. A muted or **FYI** event gets no ⚡ message, except a muted early dismissal. If you had
+changed the event by hand, the planner asks you about it instead.
+
 ## 6. To-dos and muting
 
 **Mark a to-do done**
@@ -271,6 +285,10 @@ first. **When you delete an event, it stays deleted**, even if the school writes
 2. Tap the item. It gets **DONE** in the calendar. **↩ Undo** takes that back.
 
 `/actions` lists the to-dos coming up.
+
+**A cancelled to-do** leaves the list of things to do and is shown under **Completed**, struck through and marked
+**(cancelled)**. That is not the same as **DONE –**, a to-do you ticked off: a cancelled one has no **Done** and no
+**Undo**.
 
 **Mute an event** you don't want to hear about
 
@@ -457,7 +475,8 @@ the home screen. The family group always follows them.
 
 - The time and days of each message: tap the buttons, or type `07:00 mon tue wed` or `off`.
 - **To-do days ahead**: how far ahead the morning message lists to-dos.
-- **Cancelled events**: show them or not.
+- **Cancelled events**: whether the automatic morning and evening messages (and the week ahead) show them. Off unless
+  you switch it on. See [Cancelled events](#cancelled-events).
 - **Pause messages**: for a day, a week, two weeks, a month, or until a date. School updates and "two things at once"
   questions still come, and emails are still read. Urgent emails always come. Someone who resumes or pauses for
   themselves keeps their own choice. Admin reminders about waiting emails and ending events follow the family's pause.
@@ -522,14 +541,17 @@ This applies only when your family turned on use away from home.
 
 | Page | What it is for | Who |
 |---|---|---|
-| **Today** | what to do, bring and wear; today and tomorrow | admin, caregiver |
-| **Calendar** | the next 7 days, 30 days, 12 months, or your own dates | admin, caregiver; a viewer sees the week |
-| **To-dos** | overdue, coming and finished: the next 30 days to start with, or another range | admin, caregiver |
-| **Inbox** | waiting and skipped emails | admin |
-| **Notifications** | your own message times | everyone |
-| **Family** | members and invitations | admin |
+| **Today** | what to do, bring and wear; today and tomorrow; two things at once; the school's changes to events you edited | admin, caregiver |
+| **Calendar** | the next 7 days, 30 days, 12 months, or your own dates; muted events, with **Unmute** | admin, caregiver; a viewer sees the week |
+| **To-dos** | overdue, coming and completed: the next 30 days to start with, or another range | admin, caregiver |
+| **Inbox** | **Waiting** and **Skipped** emails, and the **Senders** lists | admin |
+| **Add from a message** | paste a message, or choose a file or photo; a button on Today, Calendar and To-dos | admin, caregiver |
+| **Notifications** | **My notifications**: your own message times, to-do days, cancelled events, pause | everyone |
+| **Family** | members, roles, invitations and requests to join | admin |
 | **Settings**, **Setup** | the family's settings, mailbox, calendar and key | admin |
 | **My families** | add, rename and delete families | admin |
+
+On a phone, the bar at the bottom holds the main pages and **More** the rest.
 
 Today, Calendar and To-dos have the same top. On all three:
 
@@ -537,6 +559,7 @@ Today, Calendar and To-dos have the same top. On all three:
   they take you to the calendar.
 - **Tap a title** to open or change the event.
 - **Done** ticks a to-do off. You can write a comment first. A to-do and its deadline are ticked together.
+- **Completed** lists what was ticked off, and [cancelled to-dos](#6-to-dos-and-muting), to those who may tick off.
 - **Undo** brings it back. **Delete** asks you first.
 - **Search** looks through titles, places, things to bring, children's names and comments. Without dates it covers the
   last 30 days and the next 11 months.
@@ -561,8 +584,16 @@ addresses, school mailbox, calendar and AI key. You can start in one and finish 
 **My families** lists your families, with **Rename** and **Members**, **Delete** for one that is switched off or never
 finished setup, and a box to ask for a new family. A Telegram group is still linked in the group itself.
 
-**Classic look** shows the bot's own screens instead; if your pages already look like that, this list of pages doesn't
-apply to you.
+### Classic look and the new look
+
+The portal has two looks. This section describes the new one. The person who runs your planner decides whether your
+family gets it.
+
+- **Classic look**, at the top of the page (on a phone, behind the person icon), shows the bot's own screens and buttons
+  in the browser instead.
+- **Try the new look**, at the top of the classic page, takes you back.
+
+If you see neither button, your family has the classic look only, and the pages listed above don't apply to you.
 
 ## 11. Family members
 
