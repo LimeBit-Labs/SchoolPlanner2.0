@@ -120,7 +120,7 @@ schools. Tap **Skip** if you won't forward by hand.
 
 Google's help: [2-Step Verification](https://support.google.com/accounts/answer/185839), [app passwords](https://support.google.com/accounts/answer/185833).
 
-The planner checks that it can open the mailbox. Then it shows the **forwarding guide**, which is step 9 below. You
+The planner checks that it can open the mailbox. Then it shows the **forwarding guide**, which is step 10 below. You
 can do it now or later from **⚙️ Settings → 📬 Email → Forwarding guide**.
 
 ### Step 7. Calendar
@@ -145,7 +145,14 @@ Google's help: [share your calendar](https://support.google.com/calendar/answer/
 
 Send your key, or tap **Skip: use the shared key**. [Why it is worth having, and how to get one](#groq-key).
 
-### Step 9. Forwarding school mail
+### Step 9. Family portal
+
+Should your family also use the planner as a [web page](#10-the-planner-in-a-browser)? Tap **✅ Enable** or **Not now**.
+Away from home, which is the only way in for members, it also needs outside access from the person who runs your
+planner, and your family's own switch under **⚙️ Settings → 🔒 Privacy & data**. You can change your answer later. This
+question is left out if your planner has no browser pages, or the person who runs it switched them off for your family.
+
+### Step 10. Forwarding school mail
 
 You can have the school write to the new Gmail directly. If school mail comes to your own address, forward it. The
 bot's forwarding guide has your addresses ready to copy. It is done in your own Gmail, on a computer.
@@ -165,7 +172,7 @@ email by hand, from a parent's address you gave in step 5.
 
 Google's help: [forwarding](https://support.google.com/mail/answer/10957), [filters](https://support.google.com/mail/answer/6579).
 
-### Step 10. Did it work?
+### Step 11. Did it work?
 
 The bot says **All set**. It checks the mailbox every 15 minutes (your administrator may set it longer) and, the first time, reads the last 3 days of mail.
 Tap **📅 Today** or **🗓 Week** to see what is on the calendar. An email from a sender you didn't list is not read: it
@@ -244,6 +251,8 @@ attachments, so it can miss one or raise one for a drill. Keep the school's own 
 Everyone in the group can read what the bot posts, also someone you removed from the family. To stop it, tap
 **👥 Unlink the Telegram group** under **⚙️ Settings → 👧 Kids & schools**.
 
+In a school email, "today", "tomorrow" and weekday names are counted from when the email was sent.
+
 ## 5. Reading the calendar
 
 <img src="images/week.png" width="300" alt="The next 7 days">
@@ -318,12 +327,31 @@ Admins and caregivers, in the private chat.
 before one of the next three school breaks, or the day that break ends, or type a date. An event that ends before the
 next break moves with it if the break's dates change; another date stays as you chose it.
 
+A question or draft left unanswered for an hour is dropped. Start it again.
+
 **Add by forwarding.** Send the bot a message, a picture, a PDF, a Word, PowerPoint or Excel file, or a calendar
 invite (up to 20 MB, up to 10 messages at once).
 
 1. For typed text, tap **📥 Read this for events**.
 2. The bot shows what it understood. Nothing is written yet.
 3. Tap **✅ Add all**, or **Choose** to tick some and then **✅ Add ticked**.
+
+It reads anything with a date or a time, personal plans too, not only school events. "Today", "tomorrow" and weekday
+names count from when the message was first sent, in English, French, Russian and Ukrainian. For an hour that could be
+morning or evening, such as "from 8 to 9", it shows **❓** and both readings. A time already gone today shows **❓ That
+time has already passed**.
+
+**If there is not enough to add**, because it finds no date, or a change or cancellation matches nothing, it asks what
+you would like to do. When it shows a single item, **🧭 Use wizard** under it offers the same choices:
+
+| Button | What happens |
+|---|---|
+| **➕ Add event** | it asks only for what is missing. Check the summary, change the title, date or time there, and tap **✅ Save** |
+| **✏️ Edit event** | pick the event; a new date or time from your message is filled in. Tap **✅ Save** to keep it |
+| **🗑 Delete event** | pick the event, then confirm |
+| **✖ Cancel** | nothing changes |
+
+**Edit** and **Delete** list the coming events that match by name or day, with **Show all** for the rest.
 
 For a weekly event, **📆 End date** under the preview sets its last day before you add it, with the same break
 buttons. **✏️ Edit event → Change the end date** has them too. If an old message gives no end date and its break is
@@ -337,6 +365,7 @@ would do:
 | **✖ Cancel** | that one date is cancelled when you tap **✅ Add all**; the other weeks stay |
 | **🔁 Change** | the event on the calendar is changed when you tap **✅ Add all** |
 | **Already on the calendar** | nothing is added |
+| **Already past** | the date has gone; nothing is added |
 | **⚠️ I can't find what to change** | nothing is on the calendar that day, or more than one event fits. Nothing changes |
 | **⚠️ Every date is already past** | nothing is added |
 
@@ -494,9 +523,9 @@ You can also use the planner as a web page, on a phone or a computer. Telegram s
 
 **It is there only when all of these are on.** If not, you see no button for it.
 
-1. The family portal is on for your family. It comes on when you finish `/setup`; the person who runs your planner can
-   turn it off. Away from home, which is the only way in for members, also needs that person's own
-   switch for outside access, and step 2.
+1. The family portal is on for your family. You choose at [step 9 of setup](#step-9-family-portal); the person who runs
+   your planner can turn it on or off. Away from home, which is the only way in for members, also needs that person's
+   own switch for outside access, and step 2.
 2. An admin of your family turns on **⚙️ Settings → 🔒 Privacy & data → 🌍 Enable family portal**. It is also under
    **🏡 My families**. Read the notice first: the pages travel through Cloudflare, a US company, and so does anything an
    admin types there, passwords and keys included.
@@ -595,6 +624,7 @@ struck through and marked **(cancelled)**.
 - A to-do you ticked off is under **Completed**. A cancelled to-do is on its day and under **Completed**.
 
 **Add event** and **Add from a message** work as in Telegram: you see what was found and choose before anything is added.
+The **Add / Edit / Delete** questions and **🧭 Use wizard** are in Telegram only.
 
 Comments are seen in the browser only, not in Telegram or Google Calendar, and are deleted after a year.
 
@@ -604,8 +634,9 @@ item; removing asks first. A password or key is never shown back: the page only 
 
 <img src="images/portal-settings.png" width="600" alt="Settings in the browser, the Kids & schools tab">
 
-**Setup** is the same seven steps as in Telegram, one page each: time zone, schools and activities, children, parents'
-addresses, school mailbox, calendar and AI key. You can start in one and finish in the other.
+**Setup** has the same steps as Telegram, one page each: time zone, schools and activities, children, parents'
+addresses, school mailbox, calendar, AI key and family portal. You can start in one and finish in the other. **Not now**
+on the last page turns browser access off and signs you out there.
 
 <img src="images/portal-setup.png" width="600" alt="Step 2 of setup in the browser">
 
