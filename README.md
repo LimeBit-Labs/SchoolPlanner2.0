@@ -262,6 +262,8 @@ Everyone in the group can read what the bot posts, also someone you removed from
 | 📝 | a to-do |
 | 🔕 | muted |
 
+A reminder that only says school runs as usual adds nothing to the calendar.
+
 **When the school changes a date**, the planner moves the event. If you had changed that event by hand, it asks you
 first. **When you delete an event, it stays deleted**, even if the school writes about it again.
 
@@ -492,7 +494,9 @@ You can also use the planner as a web page, on a phone or a computer. Telegram s
 
 **It is there only when all of these are on.** If not, you see no button for it.
 
-1. The person who runs your planner offers it to your family.
+1. The family portal is on for your family. It comes on when you finish `/setup`; the person who runs your planner can
+   turn it off. Away from home, which is the only way in for members, also needs that person's own
+   switch for outside access, and step 2.
 2. An admin of your family turns on **⚙️ Settings → 🔒 Privacy & data → 🌍 Enable family portal**. It is also under
    **🏡 My families**. Read the notice first: the pages travel through Cloudflare, a US company, and so does anything an
    admin types there, passwords and keys included.
@@ -542,7 +546,7 @@ This applies only when your family turned on use away from home.
 | Page | What it is for | Who |
 |---|---|---|
 | **Today** | what to do, bring and wear; today and tomorrow; two things at once; the school's changes to events you edited | admin, caregiver |
-| **Calendar** | the next 7 days, 30 days, 12 months, or your own dates; muted events, with **Unmute** | admin, caregiver; a viewer sees the week |
+| **Calendar** | events and to-dos together, by [day, week, month or year](#the-calendar-page), or your own dates; muted events, with **Unmute** | admin, caregiver; a viewer sees the next 7 days |
 | **To-dos** | overdue, coming and completed: the next 30 days to start with, or another range | admin, caregiver |
 | **Inbox** | **Waiting** and **Skipped** emails, and the **Senders** lists | admin |
 | **Add from a message** | paste a message, or choose a file or photo; a button on Today, Calendar and To-dos | admin, caregiver |
@@ -555,16 +559,40 @@ On a phone, the bar at the bottom holds the main pages and **More** the rest.
 
 Today, Calendar and To-dos have the same top. On all three:
 
-- **Next 7 days**, **Next 30 days** and **Next 12 months** pick a range; **From** and **To** take your own dates. On Today
-  they take you to the calendar.
+- **Day**, **Week**, **Month** and **Year**, on Today and Calendar, show that view of [the calendar](#the-calendar-page).
+- **Next 7 days**, **Next 30 days** and **Next 12 months**, on To-dos, pick a range.
+- **From** and **To** take your own dates. On Today they take you to the calendar; on Calendar they are under
+  **Custom dates**.
 - **Tap a title** to open or change the event.
 - **Done** ticks a to-do off. You can write a comment first. A to-do and its deadline are ticked together.
 - **Completed** lists what was ticked off, and [cancelled to-dos](#6-to-dos-and-muting), to those who may tick off.
 - **Undo** brings it back. **Delete** asks you first.
-- **Search** looks through titles, places, things to bring, children's names and comments. Without dates it covers the
+- **Search** looks through titles, descriptions, places, things to bring, children's and schools' names and comments.
+  Then press **Find**. On Calendar, once you have picked a view or a date, it looks inside that; otherwise it covers the
   last 30 days and the next 11 months.
-- **Child** and **School** narrow the list, where your family has more than one.
-- **Back** from an event returns to the list with the same dates, search, child and school.
+- **Child** and **School** narrow the list, where your family has more than one. **Reset filters** clears them all.
+- **Back** from an event, and saving it, return to the same view, dates and filters.
+
+#### The calendar page
+
+**Calendar** shows events and to-dos together. A to-do is on the day it is due, marked **To-do**. A cancelled item is
+struck through and marked **(cancelled)**.
+
+| View | Shows |
+|---|---|
+| **Day** | one date |
+| **Week** | 7 days from the chosen date, today to start with |
+| **Month** | the calendar month |
+| **Year** | 365 days from the chosen date |
+
+- **‹ Prev** and **Next ›** step by one day, week, month or year. **Today** comes back.
+- **Custom dates** opens **Go to**, to jump to a date, and **From** and **To**, for your own range.
+- **Type** shows only events, to-dos, **CHECK –**, **NO SCHOOL**, cancelled or muted items.
+- On a wide screen (1200 pixels or more) a week and a month have seven columns. Narrower screens list the days one under
+  another. In the columns and in the month view, tap the title for **Done** and **Delete**.
+- Viewers see only the next 7 days.
+- Past events are shown, but can't be opened or changed.
+- A to-do you ticked off is under **Completed**. A cancelled to-do is on its day and under **Completed**.
 
 **Add event** and **Add from a message** work as in Telegram: you see what was found and choose before anything is added.
 
@@ -583,17 +611,6 @@ addresses, school mailbox, calendar and AI key. You can start in one and finish 
 
 **My families** lists your families, with **Rename** and **Members**, **Delete** for one that is switched off or never
 finished setup, and a box to ask for a new family. A Telegram group is still linked in the group itself.
-
-### Classic look and the new look
-
-The portal has two looks. This section describes the new one. The person who runs your planner decides whether your
-family gets it.
-
-- **Classic look**, at the top of the page (on a phone, behind the person icon), shows the bot's own screens and buttons
-  in the browser instead.
-- **Try the new look**, at the top of the classic page, takes you back.
-
-If you see neither button, your family has the classic look only, and the pages listed above don't apply to you.
 
 ## 11. Family members
 
