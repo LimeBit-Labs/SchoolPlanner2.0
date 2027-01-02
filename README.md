@@ -540,7 +540,7 @@ You can also use the planner as a web page, on a phone or a computer. Telegram s
 3. Tick **This is my own device** only if it is yours. A shared computer is then signed out sooner.
 
 A code works once, for 5 minutes. **Never give it to anyone:** it opens the planner as you. **Sign out** on the page ends
-that one browser.
+that one browser. Once a code no longer works, the bot takes its message out of the chat.
 
 ### Away from home: the sign-in message and confirming
 
@@ -548,7 +548,8 @@ This applies only when your family turned on use away from home.
 
 - **A message at every sign-in from outside** names the browser, the country and the time. If it wasn't you, press
   **Not me**: every browser is signed out. If it was you,
-  press **It was me**; nothing changes.
+  press **It was me**; nothing changes. Either way the message is then taken out of the chat. An admin can switch these
+  messages off under **⚙️ Settings → 🔒 Privacy & data → 🛡 New sign-in alerts**; they are on to start with.
 - **Some changes wait for your yes in Telegram.** The page says "Confirm this in Telegram. It waits 5 minutes." and the bot
   sends you **Confirm** and **Not me**. Press **Confirm** only if you just did it yourself. **Not me** changes nothing and
   signs out every browser.
@@ -586,16 +587,25 @@ This applies only when your family turned on use away from home.
 | **Settings**, **Setup** | the family's settings, mailbox, calendar and key | admin |
 | **My families** | add, rename and delete families | admin |
 
-On a phone, the bar at the bottom holds the main pages and **More** the rest.
+On a phone, the bar at the bottom holds the main pages and **More** the rest. For an admin, **Inbox** carries the number
+of emails waiting. The **Account** button (top right) has **Signed-in browsers**, the theme (**Auto**, **Light** or
+**Dark**) and **Sign out**. On a wider screen the theme button is in the top bar. The browser's own bar takes the same
+light or dark colour.
+
+With more than one child, a button at the top of Today, Calendar and To-dos picks whose events you see, and the choice
+stays as you move between the three.
 
 Today, Calendar and To-dos have the same top. On all three:
 
 - **Day**, **Week**, **Month** and **Year**, on Today and Calendar, show that view of [the calendar](#the-calendar-page).
 - **Next 7 days**, **Next 30 days** and **Next 12 months**, on To-dos, pick a range.
-- **From** and **To** take your own dates. On Today they take you to the calendar; on Calendar they are under
-  **Custom dates**.
+- **Search & filter** opens the search, the lists to narrow by and **From** and **To** for your own dates (on Today
+  they take you to the calendar). It is already open while one of them is in use,
+  apart from a child picked at the top.
 - **Tap a title** to open or change the event.
-- **Done** ticks a to-do off. You can write a comment first. A to-do and its deadline are ticked together.
+- A row shows the time, the title and, in small print, the place and what to bring. The bin deletes; on a phone, tap the
+  title and delete it there.
+- **Done** ticks a to-do off. To write a comment first, tap **Add comment**. A to-do and its deadline are ticked together.
 - **Completed** lists what was ticked off, and [cancelled to-dos](#6-to-dos-and-muting), to those who may tick off.
 - **Undo** brings it back. **Delete** asks you first.
 - **Search** looks through titles, descriptions, places, things to bring, children's and schools' names and comments.
@@ -603,6 +613,18 @@ Today, Calendar and To-dos have the same top. On all three:
   last 30 days and the next 11 months.
 - **Child** and **School** narrow the list, where your family has more than one. **Reset filters** clears them all.
 - **Back** from an event, and saving it, return to the same view, dates and filters.
+
+**Today** reads from the top:
+
+- **No school** and **early dismissal** come first, with their day.
+- **Now** and **Next** say what is on and what starts next, except on a day with one of those two.
+- **To do, bring, wear** holds the to-dos, and one line of what to bring. A class is listed once, under its day.
+- A class that is over is dimmed and marked **Ended**. **Done at** in a day's heading is when its last class ends.
+- After the last class, **Tomorrow** comes first and today's list is folded under it.
+- Beside the schedule on a wide screen (1024 pixels or more), and under it on a narrower one: **Next 7 days**, a line a
+  day to tap, and for an admin **Inbox**, how many emails wait. Questions to answer are counted there too.
+- A day with nothing on names the next thing coming that week and, if you may add events, offers **Add event**. Empty
+  lists on Calendar and To-dos offer it too.
 
 #### The calendar page
 
@@ -616,8 +638,9 @@ struck through and marked **(cancelled)**.
 | **Month** | the calendar month |
 | **Year** | 365 days from the chosen date |
 
-- **‹ Prev** and **Next ›** step by one day, week, month or year. **Today** comes back.
-- **Custom dates** opens **Go to**, to jump to a date, and **From** and **To**, for your own range.
+- One line holds **‹**, the dates on show, **›**, **Today** and **Day** to **Year**; on a narrow screen it wraps.
+  **‹** and **›** step by one day, week, month or year. **Today** comes back.
+- **Search & filter** also holds **Go to**, to jump to a date.
 - **Type** shows only events, to-dos, **CHECK –**, **NO SCHOOL**, cancelled or muted items.
 - On a wide screen (1200 pixels or more) a week and a month have seven columns. Narrower screens list the days one under
   another. In the columns and in the month view, tap the title for **Done** and **Delete**.
@@ -630,9 +653,15 @@ The **Add / Edit / Delete** questions and **🧭 Use wizard** are in Telegram on
 
 Comments are seen in the browser only, not in Telegram or Google Calendar, and are deleted after a year.
 
+#### Inbox, Settings and Setup
+
+In **Inbox**, each waiting email has **Read** and **Skip**; **Always…** opens **Always read** and **Always skip**.
+
 **Settings** has five tabs: **Kids & schools** (also breaks and the family's name), **Email**, **Calendar & AI**,
 **Notifications** and **Privacy & access**. Fill in the form and press **Save**. **Edit** and **Remove** are beside each
-item; removing asks first. A password or key is never shown back: the page only says that it is saved.
+item; removing asks first. A password or key is never shown back: the page only says that it is saved. On
+**Kids & schools**, **Breaks** and **Usual break dates** are closed until you tap them. **New sign-in alerts** can be
+switched off under **Privacy & access**.
 
 <img src="images/portal-settings.png" width="600" alt="Settings in the browser, the Kids & schools tab">
 
@@ -714,6 +743,8 @@ encrypted. Whoever runs the server can technically read what is stored.
 - Your events are in Google Calendar.
 - If your family uses [the browser pages](#10-the-planner-in-a-browser), what you see there travels through Cloudflare,
   which can technically read it. Comments on finished to-dos are stored on the server.
+- The person who runs your planner keeps a security log of sign-ins, codes, access switches and changes to members, for
+  up to 90 days. It holds no network addresses and nothing from your emails or calendar.
 
 **No guarantee.** The planner does its best, but it can miss an email or get it wrong, and a notification, including an
 urgent one, can be late or not arrive. Whoever runs your planner, and LimeBit Labs, accept no responsibility for that,
