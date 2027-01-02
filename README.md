@@ -329,12 +329,14 @@ next break moves with it if the break's dates change; another date stays as you 
 
 A question or draft left unanswered for an hour is dropped. Start it again.
 
-**Add by forwarding.** Send the bot a message, a picture, a PDF, a Word, PowerPoint or Excel file, or a calendar
+**Add from a message.** Type or forward a message to the bot, however short, or send it a picture, a PDF, a Word, PowerPoint or Excel file, or a calendar
 invite (up to 20 MB, up to 10 messages at once).
 
-1. For typed text, tap **📥 Read this for events**.
-2. The bot shows what it understood. Nothing is written yet.
-3. Tap **✅ Add all**, or **Choose** to tick some and then **✅ Add ticked**.
+1. The bot reads it and shows what it understood. Nothing is written yet.
+2. Tap **✅ Add all**, or **Choose** to tick some and then **✅ Add ticked**.
+
+A typed message is handled the same as a forwarded one. While the bot waits for your answer, such as in **Add event**,
+setup or settings, what you type is that answer. Messages in the family group are not read.
 
 It reads anything with a date or a time, personal plans too, not only school events. "Today", "tomorrow" and weekday
 names count from when the message was first sent, in English, French, Russian and Ukrainian. For an hour that could be
